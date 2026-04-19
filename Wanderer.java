@@ -14,7 +14,15 @@ public class Wanderer extends User implements Combatant {
     public Wanderer(int idNumber, String name, String username,
                     String password, double maxHp, double attack, double defense) {
         super(name, username, password);
-        // TODO
+
+        this.id = idNumber+""; // Konversi int ke String dengan menambahkan int dengan string kosong
+        this.level = 0;
+        this.exp = 0;
+        this.coins = 0;
+        this.currentHp = maxHp;
+        this.maxHp = maxHp;
+        this.attack = attack;
+        this.defense = defense;
     }
 
     public boolean canTakeQuest(Difficulty difficulty) {
@@ -119,7 +127,15 @@ public class Wanderer extends User implements Combatant {
 
     @Override
     public String toString() {
-        // TODO
-        return null;
+        return String.format("""
+                ID Pengembara: %s\n
+                Nama Pengembara: %s\n
+                Username: %s\n
+                Level Pengembara: %d\n
+                Exp Pengembara: %d poin exp\n
+                Koin Didapatkan: %d koin\n
+                HP: %d/%d\n
+                Attack: %.2f | Defense: %.2f
+                """, this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, this.currentHp, this.maxHp, this.attack, this.defense);
     }
 }

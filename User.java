@@ -4,24 +4,26 @@ public abstract class User {
     private String password;
 
     public User(String name, String username, String password) {
-        // TODO
+        this.name = name;
+        this.username = username;
+        this.password = password;
     }
 
     public abstract String getWelcomeMessage();
 
     public boolean authenticate(String username, String password) {
-        // TODO
+        if (username.equals(this.username) && password.equals(this.password)) {
+            return true;
+        }
         return false;
     }
 
     public String getName() {
-        // TODO
-        return null;
+        return this.name;
     }
 
     public String getUsername() {
-        // TODO
-        return null;
+        return this.username;
     }
 
     @Override
