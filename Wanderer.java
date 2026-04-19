@@ -31,11 +31,11 @@ public class Wanderer extends User implements Combatant {
     }
 
     public void addExp(int amount) {
-        // TODO
+        this.exp += amount;
     }
 
     public void addCoins(int amount) {
-        // TODO
+        this.coins += amount;
     }
 
     public int getNextLevelExp(int currentLevel) {
@@ -44,13 +44,15 @@ public class Wanderer extends User implements Combatant {
     }
 
     public void setCurrentHp(double hp) {
-        // TODO
+        this.currentHp = hp;
     }
 
     public double getCurrentHp() {
-        // TODO
-        return 0;
+        return this.currentHp;
+    }
 
+    public double getMaxHp(){
+        return this.maxHp;
     }
     
     void setBattleContext(Monster target, double multiplier) {
@@ -58,13 +60,11 @@ public class Wanderer extends User implements Combatant {
     }
 
     Monster getCurrentTarget() {
-        // TODO
-        return null;
+        return this.currentTarget;
     }
 
     double getCurrentMultiplier() {
-        // TODO
-        return 0;
+        return this.currentMultiplier;
     }
 
     void setCustomDamageNote(String customDamageNote) {

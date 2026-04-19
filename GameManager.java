@@ -16,35 +16,47 @@ public class GameManager {
     }
 
     public void addWanderer(Wanderer wanderer) {
-        // TODO
+        this.users.add(wanderer);
     }
 
     public boolean isUsernameTaken(String username) {
-        // TODO
+        for (User user : users) {
+            if (user.getName().equals(username)){
+                return true;
+            }
+        }
         return false;
     }
 
     public int nextWandererId() { return 0; }
 
     public void addMonster(Monster monster) {
-        // TODO
+        this.monsters.add(monster);
     }
 
     public int nextMonsterId() { return 0; }
 
     public void addQuest(Quest quest) {
-        // TODO
+        this.quests.add(quest);
     }
 
     public int nextQuestId() { return 0; }
 
     public Quest findQuestById(String id) {
-        // TODO
+        for (Quest quest : quests) {
+            if (quest.getId().equals(id)){
+                return quest;
+            }
+        }
         return null;
     }
 
     public Monster findMonsterById(String id) {
-        // TODO
+        for (Monster monster : monsters) {
+            if (monster.getMonsterId().equals(id)){
+                return monster;
+            }
+        }
         return null;
     }
 
@@ -79,8 +91,13 @@ public class GameManager {
     }
 
     public void advanceDay() {
-        // TODO: currentDay++
-        // TODO: reset HP semua wanderer ke maxHp
+        this.currentDay += 1;
+        for (User user : users) {
+            if (user instanceof Wanderer) {
+                Wanderer wanderer =((Wanderer)user);
+                wanderer.setCurrentHp(wanderer.getMaxHp());
+            }
+        }
     }
 
     public int getCurrentDay() { return 0; }
