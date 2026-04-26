@@ -15,8 +15,68 @@ public class Main {
         "░░░░░░░░░░░    ░░░░░░░░ ░░░░░     ░░░░ ░░░░░  ░░░░░░░░ ░░░░ ░░░░░       ░░░░░░ ░░   ░░░░░░░░  ░░░░░░  ░░░░░░     ░░░░░  \r\n\n";  //
 
     public static void main(String[] args) {
-        // TODO: tampilkan banner
-        // TODO: loop menu login
+        System.err.println(BANNER);
+        System.err.println("Selamat datang di BurhanQuest!");
+
+        boolean loginValidInput = true;
+        boolean loginLoopSwitch = true;
+        int userInput = 0;
+        while (loginLoopSwitch) {
+            showLoginMenu();
+            try {
+                userInput = scanner.nextInt();
+                scanner.nextLine();
+            } catch (Exception e) {
+                System.err.println("Input harus berupa integer");
+                loginValidInput = false;
+                scanner.nextLine();
+            }
+
+            if (loginValidInput) {
+                switch (userInput) { //switch case tanpa break
+                    case 1 -> {
+                        System.out.print("Masukkan username: ");
+                        String usernameInput = scanner.nextLine().trim();
+
+                        System.out.print("Masukkan password: ");
+                        String passwordInput = scanner.nextLine().trim();
+
+                        User user = gm.login(usernameInput, passwordInput);
+
+                        boolean userUILoopSwitch = true;
+                        boolean userValidInput = true;
+                        while (userUILoopSwitch) {
+                            if (user instanceof Admin) {
+                                showAdminMenu(((Admin)user));
+                                try {
+                                    userInput = scanner.nextInt();
+                                } catch (Exception e) {
+                                    System.err.println("Input harus berupa integer");
+                                    userValidInput = false;
+                                }
+                                //TODO switch case pilihan admin
+                            }
+                            else if (user instanceof Wanderer) {
+                                showWandererMenu(((Wanderer)user));
+                                try {
+                                    userInput = scanner.nextInt();
+                                } catch (Exception e) {
+                                    System.err.println("Input harus berupa integer");
+                                    userValidInput = false;
+                                }
+                                //TODO switch case pilihan wanderer
+                            }
+                            else {
+                                userUILoopSwitch = false;
+                                System.err.println("User tidak ditemukan.");
+                            }
+                        }
+                    }
+                    case 2 -> loginLoopSwitch = false;
+                    default -> System.err.println("Input tidak valid.");
+                }
+            }
+        }
     }
 
     static void showLoginMenu() {
