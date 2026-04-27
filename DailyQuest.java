@@ -1,10 +1,10 @@
 public class DailyQuest extends Quest implements Repeatable {
     private int timesCompleted;
 
-    public DailyQuest(int idNumber, String name, String description,
-                      Difficulty difficulty, Monster monster, int minLevel) {
-        super(idNumber, name, description, difficulty, monster, minLevel);
-        // TODO
+    public DailyQuest(int idNumber, String name, String description, Difficulty difficulty, Monster monster) {
+        super(idNumber, name, description, difficulty, monster);
+        
+        this.timesCompleted = 0;
     }
 
     @Override
@@ -14,21 +14,21 @@ public class DailyQuest extends Quest implements Repeatable {
 
     @Override
     public void complete() {
-        // TODO: lakukan increment pada timesCompleted
+        this.timesCompleted += 1;
     }
 
     @Override
     public void reset() {
-        // TODO
+        super.resetToAvailable();
+        this.timesCompleted = 0;
     }
 
     @Override
-    public int getTimesCompleted() { return 0; }
+    public int getTimesCompleted() { return this.timesCompleted; }
 
     @Override
     protected int getBonusExp() {
-        // TODO
-        return 0;
+        return super.getBonusExp();
     }
 
     @Override

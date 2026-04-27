@@ -38,19 +38,19 @@ public class GameManager {
         return false;
     }
 
-    public int nextWandererId() { return 0; }
+    public int nextWandererId() { return users.size() + 2; }
 
     public void addMonster(Monster monster) {
         this.monsters.add(monster);
     }
 
-    public int nextMonsterId() { return 0; }
+    public int nextMonsterId() { return monsters.size() + 1; }
 
     public void addQuest(Quest quest) {
         this.quests.add(quest);
     }
 
-    public int nextQuestId() { return 0; }
+    public int nextQuestId() { return quests.size() + 1; }
 
     public Quest findQuestById(String id) {
         for (Quest quest : quests) {
@@ -71,33 +71,141 @@ public class GameManager {
     }
 
     public ArrayList<Quest> filterQuestByDifficulty(Difficulty difficulty) {
-        // TODO
-        return null;
+        ArrayList<Quest> filteredQuests = new ArrayList<>();
+        for (Quest quest : quests) {
+            if (quest.getDifficulty() == difficulty) {
+                filteredQuests.add(quest);
+            }
+        }
+
+        return filteredQuests;
     }
 
     public ArrayList<User> filterWandererByLevel(int min, int max) {
-        // TODO
-        return null;
+        ArrayList<User> filteredWanderers = new ArrayList<>();
+        ArrayList <User> wanderers = (ArrayList<User>) (users.subList(1, users.size()-1));
+        for (User wanderer : wanderers) {
+            if (((Wanderer) wanderer).getLevel() >= min && ((Wanderer) wanderer).getLevel() <= max) {
+                filteredWanderers.add(wanderer);
+            }
+        }
+            
+        return filteredWanderers;
     }
 
     public ArrayList<Quest> sortQuestByReward(boolean asc) {
-        // TODO
-        return null;
+        ArrayList<Quest> sortedQuests = new ArrayList<>();
+        sortedQuests.addAll(quests);
+
+        for (int i = 0; i < sortedQuests.size(); i++) {
+            if (asc) {
+                for (int j = i + 1; j < sortedQuests.size(); j++) {
+                    if (sortedQuests.get(i).getExpReward() > sortedQuests.get(j).getExpReward()) {
+                        Quest temp = sortedQuests.get(i);
+                        sortedQuests.set(i, sortedQuests.get(j));
+                        sortedQuests.set(j, temp);
+                    }
+                }
+            } else {
+                for (int j = i + 1; j < sortedQuests.size(); j++) {
+                    if (sortedQuests.get(i).getExpReward() < sortedQuests.get(j).getExpReward()) {
+                        Quest temp = sortedQuests.get(i);
+                        sortedQuests.set(i, sortedQuests.get(j));
+                        sortedQuests.set(j, temp);
+                    }
+                }
+            }
+        }
+
+        return sortedQuests;
     }
 
     public ArrayList<Quest> sortQuestByDifficulty(boolean asc) {
-        // TODO
-        return null;
+        ArrayList<Quest> sortedQuests = new ArrayList<>();
+        sortedQuests.addAll(quests);
+
+        if (asc) {
+            for (int i = 0; i < sortedQuests.size(); i++) {
+                for (int j = i + 1; j < sortedQuests.size(); j++) {
+                    if (sortedQuests.get(i).getMinLevel() > sortedQuests.get(j).getMinLevel()) {
+                        Quest temp = sortedQuests.get(i);
+                        sortedQuests.set(i, sortedQuests.get(j));
+                        sortedQuests.set(j, temp);
+                    }
+                }
+            }
+        } else {
+            for (int i = 0; i < sortedQuests.size(); i++) {
+                for (int j = i + 1; j < sortedQuests.size(); j++) {
+                    if (sortedQuests.get(i).getMinLevel() < sortedQuests.get(j).getMinLevel()) {
+                        Quest temp = sortedQuests.get(i);
+                        sortedQuests.set(i, sortedQuests.get(j));
+                        sortedQuests.set(j, temp);
+                    }
+                }
+            }
+        }
+
+        return sortedQuests;
     }
 
     public ArrayList<User> sortWandererByName(boolean asc) {
-        // TODO
-        return null;
+        ArrayList<User> sortedWanderers = new ArrayList<>();
+        sortedWanderers.addAll(users);
+        sortedWanderers.remove(0);
+
+
+        if (asc) {
+            for (int i = 0; i < sortedWanderers.size(); i++) {
+                for (int j = i + 1; j < sortedWanderers.size(); j++) {
+                    if (sortedWanderers.get(i).getName().compareTo(sortedWanderers.get(j).getName()) > 0) {
+                        User temp = sortedWanderers.get(i);
+                        sortedWanderers.set(i, sortedWanderers.get(j));
+                        sortedWanderers.set(j, temp);
+                    }
+                }
+            }
+        } else {
+            for (int i = 0; i < sortedWanderers.size(); i++) {
+                for (int j = i + 1; j < sortedWanderers.size(); j++) {
+                    if (sortedWanderers.get(i).getName().compareTo(sortedWanderers.get(j).getName()) < 0) {
+                        User temp = sortedWanderers.get(i);
+                        sortedWanderers.set(i, sortedWanderers.get(j));
+                        sortedWanderers.set(j, temp);
+                    }
+                }
+            }
+        }
+        return sortedWanderers;
     }
 
     public ArrayList<User> sortWandererByLevel(boolean asc) {
-        // TODO
-        return null;
+        ArrayList<User> sortedWanderers = new ArrayList<>();
+        sortedWanderers.addAll(users);
+        sortedWanderers.remove(0);
+
+        if (asc) {
+            for (int i = 0; i < sortedWanderers.size(); i++) {
+                for (int j = i + 1; j < sortedWanderers.size(); j++) {
+                    if (((Wanderer) sortedWanderers.get(i)).getLevel() > ((Wanderer) sortedWanderers.get(j)).getLevel()) {
+                        User temp = sortedWanderers.get(i);
+                        sortedWanderers.set(i, sortedWanderers.get(j));
+                        sortedWanderers.set(j, temp);
+                    }
+                }
+            }
+        } else {
+            for (int i = 0; i < sortedWanderers.size(); i++) {
+                for (int j = i + 1; j < sortedWanderers.size(); j++) {
+                    if (((Wanderer) sortedWanderers.get(i)).getLevel() < ((Wanderer) sortedWanderers.get(j)).getLevel()) {
+                        User temp = sortedWanderers.get(i);
+                        sortedWanderers.set(i, sortedWanderers.get(j));
+                        sortedWanderers.set(j, temp);
+                    }
+                }
+            }
+        }
+        return sortedWanderers;
     }
 
     public void advanceDay() {
@@ -108,12 +216,16 @@ public class GameManager {
                 wanderer.setCurrentHp(wanderer.getMaxHp());
             }
         }
+
+        for (Quest quest : quests) {
+            quest.reset(); // this might not work idk
+        }
     }
 
     public int getCurrentDay() { return this.currentDay; }
 
     public ArrayList<User> getWanderers() {
-        List <User> wanderers = this.users.subList(1, this.users.size());
+        List <User> wanderers = this.users.subList(1, this.users.size()-1);
         return (ArrayList<User>) wanderers;
     }
 

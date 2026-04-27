@@ -1,8 +1,7 @@
 public class RegularQuest extends Quest {
 
-    public RegularQuest(int idNumber, String name, String description,
-                        Difficulty difficulty, Monster monster, int minLevel) {
-        super(idNumber, name, description, difficulty, monster, minLevel);
+    public RegularQuest(int idNumber, String name, String description, Difficulty difficulty, Monster monster) {
+        super(idNumber, name, description, difficulty, monster);
     }
 
     @Override

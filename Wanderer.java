@@ -105,13 +105,11 @@ public class Wanderer extends User implements Combatant {
     }
 
     public double modifyDamageDealt(double baseDamage) {
-        // TODO
-        return 0;
+        return max(1, baseDamage-this.currentTarget.getDefense()) * (1+this.currentMultiplier);
     }
 
     public double modifyDamageTaken(double incomingDamage) {
-        // TODO
-        return 0;
+        return max(1, incomingDamage-this.defense) * (1-this.currentMultiplier);
     }
 
     public void onTurnEnd(int result) {
@@ -141,4 +139,13 @@ public class Wanderer extends User implements Combatant {
                 Attack: %.2f | Defense: %.2f
                 """, this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, this.currentHp, this.maxHp, this.attack, this.defense);
     }
+
+    public static double max(double a, double b) {
+        if (a > b) {
+            return a;
+        }
+        return b;
+    }
+
+    public int getLevel() { return this.level; }
 }

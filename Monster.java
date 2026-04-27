@@ -11,56 +11,88 @@ public class Monster implements Combatant {
     private int bleedDamage;
     private String bleedSourceName;
 
-    public Monster(int idNumber, String name, double  maxHp,
-                   double  attackPower, double  defense,
-                   int expReward, int coinReward) {
-        // TODO
+    public Monster(int idNumber, String name, double  maxHp, double  attackPower, double  defense, int expReward, int coinReward) {
+        this.monsterId = idNumber+"";
+        this.name = name;
+        this.maxHp = maxHp;
+        this.currentHp = maxHp;
+        this.attackPower = attackPower;
+        this.defense = defense;
+        this.expReward = expReward;
+        this.coinReward = coinReward;
+        this.bleeding = false;
+        this.bleedDamage = 0;
+        this.bleedSourceName = "";
     }
 
-    public String getMonsterId() { return null; }
-    public int getExpReward() { return 0; }
-    public int getCoinReward() { return 0; }
+    public String getMonsterId() { return this.monsterId; }
+    public int getExpReward() { return this.expReward; }
+    public int getCoinReward() { return this.coinReward; }
 
     public void resetHp() {
-        // TODO
+        this.currentHp = this.maxHp;
     }
 
     void applyBleed(String sourceName, int bleedDamage) {
-        // TODO
+        this.bleeding = true;
+        this.bleedDamage = bleedDamage;
+        this.bleedSourceName = sourceName;
     }
 
     public void onTurnStart() {
-        // TODO
+        if (this.bleeding) {
+            this.currentHp -= this.bleedDamage;
+            if (this.currentHp <= 0) {
+                this.currentHp = 0;
+            }
+        }
     }
 
     public void resetBattleState() {
-        // TODO
+        this.bleeding = false;
+        this.bleedDamage = 0;
+        this.bleedSourceName = "";
     }
 
     // Implementasi Combatant
     @Override
-    public String getName() { return null; }
+    public String getName() { return this.name; }
 
     @Override
-    public double getAttackPower() { return 0; }
+    public double getAttackPower() { return this.attackPower; }
 
     @Override
-    public double getDefense() { return 0; }
+    public double getDefense() { return this.defense; }
 
     @Override
     public void takeDamage(double damage) {
-        // TODO
+        this.currentHp -= damage;
+        if (this.currentHp <= 0) {
+            this.currentHp = 0;
+        }
     }
 
     @Override
-    public boolean isDefeated() { return false; }
+    public boolean isDefeated() {
+        if (this.currentHp <= 0) {
+            return true;
+        }
+        return false;
+    }
 
     @Override
-    public String getCombatInfo() { return null; }
+    public String getCombatInfo() {
+        // TODO
+        return null;
+    }
 
     @Override
     public String toString() {
         // TODO
         return null;
     }
+
+    public double getCurrentHp() { return this.currentHp; }
+
+    public double getMaxHp() { return this.maxHp; }
 }

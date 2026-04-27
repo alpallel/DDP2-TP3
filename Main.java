@@ -68,7 +68,78 @@ public class Main {
                                             System.out.println(((User) wanderer).toString());
                                         }
                                     }
-                                    // case 3 ->{}
+                                    case 3 ->{
+                                        if (gm.getMonsters().size() == 0) {
+                                            System.out.println("Belum ada monster. Tambahkan monster terlebih dahulu.");
+                                        }
+                                        else {
+                                            System.out.println("=== Tambah Quest ===");
+
+                                            String namaQuest = "";
+                                            String deskripsiQuest = "";
+                                            String tingkatKesulitan = "";
+                                            String monster = "";
+                                            int tipeQuest = 0;
+
+
+                                            try {
+                                                System.out.println("Masukkan nama quest: ");
+                                                namaQuest = scanner.nextLine().trim();
+
+                                                System.out.println("Masukkan deskripsi quest: ");
+                                                deskripsiQuest = scanner.nextLine().trim();
+
+                                                System.out.println("Masukkan tingkat kesulitan quest (mudah, menengah, sulit): ");
+                                                tingkatKesulitan = scanner.nextLine().trim();
+
+                                                System.out.println("Pilih monster: ");
+                                                
+                                                
+                                                int count = 0;
+                                                for (Monster monstereach : gm.getMonsters()) {
+                                                    monstereach.getName();
+                                                    count++;
+                                                }
+                                                monster = scanner.nextLine().trim();
+
+                                                System.out.println("Masukkan pilihan tipe quest: \n1. Daily\n2. Regular\n3. Bounty");
+                                                tipeQuest = scanner.nextInt();
+
+                                            } catch (Exception e) {
+                                                System.out.println("Input tidak valid. Quest tidak ditambahkan.");
+                                            }
+
+                                            Quest quest= null;
+                                            if (tipeQuest == 1) {
+                                                quest = new DailyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster));
+                                                
+                                            }
+                                            else if (tipeQuest == 2) {
+                                                quest = new RegularQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster));
+                                            }
+                                            else if (tipeQuest == 3) {
+                                                int bonusExp = 0;
+                                                int bonusCoin = 0;
+
+                                                try {
+                                                    System.out.println("Masukkan bonus exp: ");
+                                                    bonusExp = scanner.nextInt();
+
+                                                    System.out.println("Masukkan bonus coin: ");
+                                                    bonusCoin = scanner.nextInt();
+
+                                                }
+                                                catch (Exception e) {
+                                                    System.out.println("Input tidak valid. Quest tidak ditambahkan.");
+                                                }
+
+                                                quest = new BountyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster), bonusExp, bonusCoin);
+                                            }
+
+                                            gm.addQuest(quest);
+                                            System.out.println("Quest berhasil ditambahkan!");
+                                        }
+                                    }
                                     case 4 ->{
                                         String name = "";
                                         String username = "";
@@ -96,15 +167,53 @@ public class Main {
                                             defense = scanner.nextDouble();
 
                                         } catch (Exception e) {
-                                            System.out.println("Input tidak valid.");
+                                            System.out.println("Input tidak valid. Pengembara tidak ditambahkan.");
                                         }
 
                                         Wanderer wanderer = new Wanderer(gm.nextWandererId(), name, username, password, hp, attack, defense);
                                         gm.addWanderer(wanderer);
                                         System.out.println("Pengembara berhasil ditambahkan.");
                                     }
-                                    // case 5 ->{}
-                                    // case 6 ->{}
+                                    case 5 ->{
+                                        String name = "";
+                                        double hp = 0;
+                                        double attack = 0;
+                                        double defense = 0;
+                                        int exp = 0;
+                                        int coin = 0;
+
+                                        try {
+                                            System.out.println("Masukkan nama monster: ");
+                                            name = scanner.nextLine().trim();
+
+                                            System.out.println("Masukkan HP maksimal monster: ");
+                                            hp = scanner.nextDouble();
+
+                                            System.out.println("Masukkan attack power monster: ");
+                                            attack = scanner.nextDouble();
+
+                                            System.out.println("Masukkan defense monster: ");
+                                            defense = scanner.nextDouble();
+
+                                            System.out.println("Masukkan exp reward monster: ");
+                                            exp = scanner.nextInt();
+
+                                            System.out.println("Masukkan koin reward monster: ");
+                                            coin = scanner.nextInt();
+
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid. Monster tidak ditambahkan.");
+                                        }
+                                        
+                                        Monster monster = new Monster(gm.nextMonsterId(), name, hp, attack, defense, exp, coin);
+                                        gm.addMonster(monster);
+                                        System.out.println("Monster berhasil ditambahkan!");
+                                    }
+                                    case 6 ->{
+                                        for (Monster monster : gm.getMonsters()) {
+                                            System.out.println(monster.toString());
+                                        }
+                                    }
                                     // case 7 ->{}
                                     // case 8 ->{}
                                     // case 9 ->{}
@@ -125,7 +234,11 @@ public class Main {
                                 switch (userInput) {
                                     case 0 -> userUILoopSwitch = false;
                                     case 1 -> System.out.println(user.toString());
-                                    // case 2 -> {}
+                                    case 2 -> {
+                                        for (Quest quest : gm.getQuests()) {
+                                            System.out.println(quest.toString());
+                                        }
+                                    }
                                     // case 3 -> {}
                                     // case 4 -> {}
                                     // case 5 -> {}
