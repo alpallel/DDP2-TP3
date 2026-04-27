@@ -16,7 +16,7 @@ public class Wanderer extends User implements Combatant {
         super(name, username, password);
 
         this.id = idNumber+""; // Konversi int ke String dengan menambahkan int dengan string kosong
-        this.level = 0;
+        this.level = 1;
         this.exp = 0;
         this.coins = 0;
         this.currentHp = maxHp;
@@ -56,7 +56,8 @@ public class Wanderer extends User implements Combatant {
     }
     
     void setBattleContext(Monster target, double multiplier) {
-        // TODO
+        this.currentTarget = target;
+        this.currentMultiplier = multiplier;
     }
 
     Monster getCurrentTarget() {
@@ -68,7 +69,7 @@ public class Wanderer extends User implements Combatant {
     }
 
     void setCustomDamageNote(String customDamageNote) {
-        // TODO
+        this.customDamageNote = customDamageNote;
     }
 
     String consumeCustomDamageNote() {
@@ -78,8 +79,7 @@ public class Wanderer extends User implements Combatant {
 
     @Override
     public String getWelcomeMessage() {
-        // TODO
-        return null;
+        return "Login berhasil! selamat datang, "+super.getName()+".";
     }
 
     // Implementasi Combatant
@@ -94,7 +94,10 @@ public class Wanderer extends User implements Combatant {
 
     @Override
     public void takeDamage(double damage) {
-        // TODO
+        this.currentHp -= damage;
+        if (this.currentHp <= 0) {
+            this.currentHp = 0;
+        }
     }
 
     // Implementasi mekanisme pertempuran

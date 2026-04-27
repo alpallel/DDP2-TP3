@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class GameManager {
     private ArrayList<User> users;
@@ -7,11 +8,20 @@ public class GameManager {
     private int currentDay;
 
     public GameManager() {
-        // TODO
+        this.users = new ArrayList<>();
+        this.monsters = new ArrayList<>();
+        this.quests = new ArrayList<>();
+        this.currentDay = 1;
+        
+        this.users.add(new Admin());
     }
 
     public User login(String username, String password) {
-        // TODO
+        for (User user : users) {
+            if (user.authenticate(username, password)){
+                return user;
+            }
+        }
         return null;
     }
 
@@ -100,8 +110,13 @@ public class GameManager {
         }
     }
 
-    public int getCurrentDay() { return 0; }
-    public ArrayList<User> getWanderers() { return null; }
-    public ArrayList<Monster> getMonsters() { return null; }
-    public ArrayList<Quest> getQuests() { return null; }
+    public int getCurrentDay() { return this.currentDay; }
+
+    public ArrayList<User> getWanderers() {
+        List <User> wanderers = this.users.subList(1, this.users.size());
+        return (ArrayList<User>) wanderers;
+    }
+
+    public ArrayList<Monster> getMonsters() { return this.monsters; }
+    public ArrayList<Quest> getQuests() { return this.quests; }
 }

@@ -6,8 +6,7 @@ public class Admin extends User {
 
     @Override
     public String getWelcomeMessage() {
-        // TODO
-        return null;
+        return "Login berhasil! selamat datang, "+super.getName()+".";
     }
 
     @Override

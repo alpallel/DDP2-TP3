@@ -51,10 +51,66 @@ public class Main {
                                 try {
                                     userInput = scanner.nextInt();
                                 } catch (Exception e) {
-                                    System.err.println("Input harus berupa integer");
+                                    System.out.println("Input harus berupa integer");
                                     userValidInput = false;
                                 }
+
                                 //TODO switch case pilihan admin
+                                switch (userInput) {
+                                    case 0 -> userUILoopSwitch = false;
+                                    case 1 ->{
+                                        for (Quest quest : gm.getQuests()) {
+                                            System.out.println(quest.toString());
+                                        }
+                                    }
+                                    case 2 ->{
+                                        for (User wanderer : gm.getWanderers()) {
+                                            System.out.println(((User) wanderer).toString());
+                                        }
+                                    }
+                                    // case 3 ->{}
+                                    case 4 ->{
+                                        String name = "";
+                                        String username = "";
+                                        String password = "";
+                                        double hp = 0;
+                                        double attack = 0;
+                                        double defense = 0;
+                                        try {
+                                            System.out.print("Masukkan nama pengembara: ");
+                                            name = scanner.nextLine().trim();
+
+                                            System.out.println("Masukkan username pengembara: ");
+                                            username = scanner.nextLine().trim();
+
+                                            System.out.println("Masukkan password pengembara: ");
+                                            password = scanner.nextLine().trim();
+                                            
+                                            System.out.println("Masukkan HP maksimal: ");
+                                            hp = scanner.nextDouble();
+
+                                            System.err.println("Masukkan attack power: ");
+                                            attack = scanner.nextDouble();
+
+                                            System.err.println("Masukkan defense: ");
+                                            defense = scanner.nextDouble();
+
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid.");
+                                        }
+
+                                        Wanderer wanderer = new Wanderer(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                        gm.addWanderer(wanderer);
+                                        System.out.println("Pengembara berhasil ditambahkan.");
+                                    }
+                                    // case 5 ->{}
+                                    // case 6 ->{}
+                                    // case 7 ->{}
+                                    // case 8 ->{}
+                                    // case 9 ->{}
+                                    // case 10 ->{}
+                                    default -> System.err.println("Input tidak valid.");
+                                }
                             }
                             else if (user instanceof Wanderer) {
                                 showWandererMenu(((Wanderer)user));
@@ -64,7 +120,18 @@ public class Main {
                                     System.err.println("Input harus berupa integer");
                                     userValidInput = false;
                                 }
+
                                 //TODO switch case pilihan wanderer
+                                switch (userInput) {
+                                    case 0 -> userUILoopSwitch = false;
+                                    case 1 -> System.out.println(user.toString());
+                                    // case 2 -> {}
+                                    // case 3 -> {}
+                                    // case 4 -> {}
+                                    // case 5 -> {}
+                                    default -> System.err.println("Input tidak valid.");
+                                }
+
                             }
                             else {
                                 userUILoopSwitch = false;

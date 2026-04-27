@@ -8,9 +8,14 @@ public abstract class Quest implements Completable {
     private int minLevel;
     private QuestStatus status;
 
-    public Quest(int idNumber, String name, String description,
-                 Difficulty difficulty, Monster monster, int minLevel) {
-        // TODO
+    public Quest(int idNumber, String name, String description, Difficulty difficulty, Monster monster, int minLevel) {
+        this.id = idNumber+"";
+        this.name = name;
+        this.description = description;
+        this.difficulty = difficulty;
+        this.monster = monster;
+        this.minLevel = minLevel;
+        this.status = QuestStatus.TERSEDIA;
     }
 
     public abstract String getQuestType();
