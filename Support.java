@@ -6,7 +6,6 @@ public class Support extends Wanderer {
 
     @Override
     public void onTurnStart() {
-        // TODO
+        super.setCurrentHp(super.getCurrentHp() + (getMaxHp() * (1/10)));
     }
-
 }

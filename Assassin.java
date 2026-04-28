@@ -6,8 +6,13 @@ public class Assassin extends Wanderer {
 
     @Override
     public double modifyDamageDealt(double baseDamage) {
-        // TODO
-        return 0;
+
+        Monster target = super.getCurrentTarget();
+        if (Math.random()*2 < 1) {
+            target.applyBleed(super.getUsername(), (int) super.getAttackPower()*(2/10));
+        }
+
+        return max(1, baseDamage-super.getCurrentTarget().getDefense()) * (1+super.getCurrentMultiplier());
     }
 
 }

@@ -5,18 +5,30 @@ public class Mage extends Wanderer {
     public Mage(int idNumber, String name, String username,
                 String password, double  maxHp, double  attack, double  defense) {
         super(idNumber, name, username, password, maxHp, attack, defense);
-        // TODO
+        this.overcharged = false;
+        this.usedBurstThisTurn = false;
     }
 
     @Override
     public void onTurnStart() {
-        // TODO
+        if (this.overcharged == false) {
+            this.overcharged = true;
+        }
+        else {
+            this.overcharged = false;
+        }
     }
 
     @Override
     public double modifyDamageDealt(double baseDamage) {
-        // TODO
-        return 0;
+
+        if (this.overcharged) {
+            baseDamage *= 2;
+            this.usedBurstThisTurn = true;
+            this.overcharged = false;
+            return baseDamage;
+        }
+        return max(1, baseDamage-super.getCurrentTarget().getDefense()) * (1+super.getCurrentMultiplier());
     }
 
     @Override
@@ -26,6 +38,8 @@ public class Mage extends Wanderer {
 
     @Override
     public void resetBattleState() {
-        // TODO
+        this.overcharged = false;
+        this.usedBurstThisTurn = false;
+        super.resetBattleState();
     }
 }

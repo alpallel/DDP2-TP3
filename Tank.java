@@ -6,7 +6,11 @@ public class Tank extends Wanderer {
 
     @Override
     public double modifyDamageTaken(double incomingDamage) {
-        // TODO
-        return 0;
+        // TODO: kasih output teksnya
+        incomingDamage = max(1, incomingDamage-super.getDefense()) * (1-super.getCurrentMultiplier());
+        if (super.getCurrentHp() <= (super.getMaxHp()*30)/100) {
+            incomingDamage *= 0.5;
+        }
+        return incomingDamage;
     }
 }
