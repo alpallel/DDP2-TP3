@@ -475,16 +475,16 @@ public class Main {
                                         System.out.print("Masukkan ID Quest yang ingin diambil: ");
                                         String id = scanner.nextLine().trim();
 
-                                        try {
-                                            for (Quest quest : gm.getQuests()) {
-                                                if (quest.getId().equals(id)) {
-                                                    BattleManager.simulateBattle(wanderer, quest);
-                                                }
+                                        if (gm.findQuestById(id) != null) {
+                                            Quest quest = gm.findQuestById(id);
+                                            try {
+                                                wanderer.takeQuest(quest);
+                                                BattleManager.simulateBattle(wanderer, quest);
+                                            } catch (InsufficientLevelException e) {
+                                                System.err.println(e.getMessage());
                                             }
-                                        } catch (Exception e) {
-                                            System.out.println("Input tidak valid.");
-                                            userValidInput = false;
                                         }
+
                                     }
                                     default -> System.err.println("Input tidak valid.");
                                 }

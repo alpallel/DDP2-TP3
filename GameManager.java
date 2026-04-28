@@ -25,13 +25,16 @@ public class GameManager {
         return null;
     }
 
-    public void addWanderer(Wanderer wanderer) {
+    public void addWanderer(Wanderer wanderer) throws DuplicateWandererException {
+        if (this.isUsernameTaken(wanderer.getUsername())) {
+            throw new DuplicateWandererException("Username sudah digunakan!");
+        }
         this.users.add(wanderer);
     }
 
     public boolean isUsernameTaken(String username) {
         for (User user : users) {
-            if (user.getName().equals(username)){
+            if (user.getUsername().equals(username)){
                 return true;
             }
         }

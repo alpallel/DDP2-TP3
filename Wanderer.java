@@ -157,4 +157,11 @@ public class Wanderer extends User implements Combatant {
     }
 
     public void onMonsterTurnStart() {}
+
+    public void takeQuest(Quest quest) throws InsufficientLevelException {
+        if (!this.canTakeQuest(quest.getDifficulty())) {
+            throw new InsufficientLevelException("Level pengembara tidak mencukupi");
+        }
+    }
+
 }
