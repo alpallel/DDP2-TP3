@@ -13,4 +13,11 @@ public class Tank extends Wanderer {
         }
         return incomingDamage;
     }
+
+    @Override
+    public void onMonsterTurnStart() {
+        if (super.getCurrentHp() <= (super.getMaxHp()*30)/100) {
+            System.out.println("[TANK] Shield menyala! Damage terpotong 50%");
+        }
+    }
 }

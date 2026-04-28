@@ -75,7 +75,6 @@ public class Wanderer extends User implements Combatant {
     }
 
     String consumeCustomDamageNote() {
-        // TODO
         return null;
     }
 
@@ -118,7 +117,7 @@ public class Wanderer extends User implements Combatant {
     }
 
     public void resetBattleState() {
-        // TODO
+        this.currentTarget = null;
     }
 
 
@@ -152,4 +151,10 @@ public class Wanderer extends User implements Combatant {
     }
 
     public int getLevel() { return this.level; }
+
+    public String getJobName() {
+        return this.getClass().getSimpleName().toLowerCase();
+    }
+
+    public void onMonsterTurnStart() {}
 }

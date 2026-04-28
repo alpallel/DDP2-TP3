@@ -64,8 +64,12 @@ public class Main {
                                         }
                                     }
                                     case 2 ->{
-                                        for (User wanderer : gm.getWanderers()) {
-                                            System.out.println(((User) wanderer).toString());
+                                        try {
+                                            for (User wanderer : gm.getWanderers()) {
+                                                System.out.println(((User) wanderer).toString());
+                                            }
+                                        }catch (Exception e) {
+                                            System.out.println();
                                         }
                                     }
                                     case 3 ->{
@@ -149,6 +153,7 @@ public class Main {
                                         double hp = 0;
                                         double attack = 0;
                                         double defense = 0;
+                                        int job = 0;
                                         try {
                                             System.out.print("Masukkan nama pengembara: ");
                                             name = scanner.nextLine().trim();
@@ -168,14 +173,54 @@ public class Main {
                                             System.err.println("Masukkan defense: ");
                                             defense = scanner.nextDouble();
 
+                                            System.out.println("Pilih Job Class:\n" + //
+                                                                "1. Novice (Tanpa Skill)\n" + //
+                                                                "2. Tank\n" + //
+                                                                "3. Mage\n" + //
+                                                                "4. Assassin\n" + //
+                                                                "5. Fighter\n" + //
+                                                                "6. Support\n" + //
+                                                                "Pilihan: ");
+                                            job = scanner.nextInt();
+                                            
+                                            switch (job) {
+                                                case 1 -> {
+                                                    Wanderer wanderer = new Wanderer(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (NOVICE) berhasil ditambahkan.");
+                                                }
+                                                case 2 -> {
+                                                    Tank wanderer = new Tank(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (TANK) berhasil ditambahkan.");
+                                                }
+                                                case 3 -> {
+                                                    Mage wanderer = new Mage(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (MAGE) berhasil ditambahkan.");
+                                                }
+                                                case 4 -> {
+                                                    Assassin wanderer = new Assassin(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (ASSASSIN) berhasil ditambahkan.");
+                                                }
+                                                case 5 -> {
+                                                    Fighter wanderer = new Fighter(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (FIGHTER) berhasil ditambahkan.");
+                                                }
+                                                case 6 -> {
+                                                    Support wanderer = new Support(gm.nextWandererId(), name, username, password, hp, attack, defense);
+                                                    gm.addWanderer(wanderer);
+                                                    System.out.println("Pengembara " +name+ " (SUPPORT) berhasil ditambahkan.");
+                                                }
+                                                default -> throw new Exception();
+                                            }
+
                                         } catch (Exception e) {
                                             System.out.println("Input tidak valid. Pengembara tidak ditambahkan.");
                                             userValidInput = false;
                                         }
-
-                                        Wanderer wanderer = new Wanderer(gm.nextWandererId(), name, username, password, hp, attack, defense);
-                                        gm.addWanderer(wanderer);
-                                        System.out.println("Pengembara berhasil ditambahkan.");
                                     }
                                     case 5 ->{
                                         String name = "";

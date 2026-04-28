@@ -32,8 +32,13 @@ public class Mage extends Wanderer {
     }
 
     @Override
-    public void onTurnEnd(double result) {
-        // TODO
+    public void onTurnEnd(int result) {
+        if (this.overcharged == false) {
+            System.out.println("[MAGE] Mana terkumpul! Overcharge untuk serangan berikutnya.");
+        }
+        else {
+            System.out.println("[MAGE] Arcane burst aktif!");
+        }
     }
 
     @Override

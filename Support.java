@@ -6,6 +6,9 @@ public class Support extends Wanderer {
 
     @Override
     public void onTurnStart() {
+        double hpBefore = super.getCurrentHp();
         super.setCurrentHp(super.getCurrentHp() + (getMaxHp() * (1/10)));
+
+        System.out.println(super.getName()+ " memulihkan "+(super.getCurrentHp()-hpBefore)+" HP!");
     }
 }
