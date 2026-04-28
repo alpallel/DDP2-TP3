@@ -26,7 +26,9 @@ public class Wanderer extends User implements Combatant {
     }
 
     public boolean canTakeQuest(Difficulty difficulty) {
-        // TODO
+        if (this.level >= difficulty.getMinWandererLevel()) {
+            return true;
+        }
         return false;
     }
 
@@ -84,13 +86,13 @@ public class Wanderer extends User implements Combatant {
 
     // Implementasi Combatant
     @Override
-    public String getName() { return null; }
+    public String getName() { return super.getName(); }
 
     @Override
-    public double getAttackPower() { return 0; }
+    public double getAttackPower() { return this.attack; }
 
     @Override
-    public double getDefense() { return 0; }
+    public double getDefense() { return this.defense; }
 
     @Override
     public void takeDamage(double damage) {
@@ -121,10 +123,12 @@ public class Wanderer extends User implements Combatant {
 
 
     @Override
-    public boolean isDefeated() { return false; }
+    public boolean isDefeated() { return this.currentHp <= 0; }
 
     @Override
-    public String getCombatInfo() { return null; }
+    public String getCombatInfo() {
+        return String.format("%s | HP: %.2f/%.2f | ATK: %.2f | DEF: %.2f", this.getName(), this.currentHp, this.maxHp, this.attack, this.defense);
+    }
 
     @Override
     public String toString() {

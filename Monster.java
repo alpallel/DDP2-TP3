@@ -82,8 +82,7 @@ public class Monster implements Combatant {
 
     @Override
     public String getCombatInfo() {
-        // TODO
-        return null;
+        return String.format("%s | HP: %.2f/%.2f | ATK: %.2f | DEF: %.2f", this.name, this.currentHp, this.maxHp, this.attackPower, this.defense);
     }
 
     @Override

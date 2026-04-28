@@ -94,7 +94,7 @@ public class Main {
 
                                                 System.out.println("Pilih monster: ");
                                                 
-                                                
+                                                //TODO
                                                 int count = 0;
                                                 for (Monster monstereach : gm.getMonsters()) {
                                                     monstereach.getName();
@@ -107,6 +107,7 @@ public class Main {
 
                                             } catch (Exception e) {
                                                 System.out.println("Input tidak valid. Quest tidak ditambahkan.");
+                                                userValidInput = false;
                                             }
 
                                             Quest quest= null;
@@ -131,6 +132,7 @@ public class Main {
                                                 }
                                                 catch (Exception e) {
                                                     System.out.println("Input tidak valid. Quest tidak ditambahkan.");
+                                                    userValidInput = false;
                                                 }
 
                                                 quest = new BountyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster), bonusExp, bonusCoin);
@@ -168,6 +170,7 @@ public class Main {
 
                                         } catch (Exception e) {
                                             System.out.println("Input tidak valid. Pengembara tidak ditambahkan.");
+                                            userValidInput = false;
                                         }
 
                                         Wanderer wanderer = new Wanderer(gm.nextWandererId(), name, username, password, hp, attack, defense);
@@ -203,6 +206,7 @@ public class Main {
 
                                         } catch (Exception e) {
                                             System.out.println("Input tidak valid. Monster tidak ditambahkan.");
+                                            userValidInput = false;
                                         }
                                         
                                         Monster monster = new Monster(gm.nextMonsterId(), name, hp, attack, defense, exp, coin);
@@ -214,15 +218,138 @@ public class Main {
                                             System.out.println(monster.toString());
                                         }
                                     }
-                                    // case 7 ->{}
-                                    // case 8 ->{}
-                                    // case 9 ->{}
-                                    // case 10 ->{}
+                                    case 7 ->{
+                                        
+                                        System.out.println("=== Filter Quest ===");
+                                        String difficulty ="";
+
+                                        try {
+                                            System.out.println("Masukkan tingkat kesulitan quest (mudah, menengah, sulit): ");
+                                            difficulty = scanner.nextLine().trim();
+
+                                            if (difficulty.equals("mudah") || difficulty.equals("menengah") || difficulty.equals("sulit")) {
+                                                for (Quest quest : gm.filterQuestByDifficulty(Difficulty.valueOf(difficulty))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else {
+                                                throw new Exception();
+                                            }
+                                            
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid. Monster tidak ditambahkan.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 8 ->{
+                                        
+                                        System.out.println("=== Filter Wanderers ===");
+                                        int min = 0;
+                                        int max = 0;
+
+                                        try {
+                                            System.out.println("Masukkan rentang level (inklusif), yang ingin difilter, masukkan 'X' atau 'x' untuk kembali ke menu utama: ");
+                                            System.out.println("Batas bawah: ");
+                                            min = scanner.nextInt();
+                                            System.out.println("Batas atas: ");
+                                            max = scanner.nextInt();
+
+                                            if (min > max) {
+                                                throw new Exception();
+                                            }
+                                            else if (min < 0 || max < 0 || min > 20 || max > 20) {
+                                                throw new Exception();
+                                            }
+                                            else {
+                                                for (User wanderer : gm.filterWandererByLevel(min, max)) {
+                                                    System.out.println(wanderer.toString());
+                                                }
+                                            }
+                                            
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid. Monster tidak ditambahkan.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 9 ->{
+                                        System.out.println("Urutkan daftar quest");
+
+                                        int pilihan = 0;
+                                        String urutan = "";
+
+                                        try {
+                                            System.out.println("1. Berdasarkan tingkat kesulitan");
+                                            System.out.println("2. Berdasarkan reward");
+                                            System.out.println("Masukkan pilihan: ");
+                                            pilihan = scanner.nextInt();
+
+                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            urutan = scanner.nextLine().trim();
+                                            
+
+                                            if (pilihan == 1) {
+                                                for (Quest quest : gm.sortQuestByDifficulty(urutan.equals("asc"))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else if (pilihan == 2) {
+                                                for (Quest quest : gm.sortQuestByReward(urutan.equals("asc"))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else {
+                                                throw new Exception();
+                                            }
+
+                                        }
+                                        catch (Exception e) {
+                                            System.out.println("Input tidak valid.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 10 ->{
+                                        System.out.println("Urutkan daftar wanderer");
+
+                                        int pilihan =0;
+                                        String urutan = "";
+
+                                        try {
+                                            System.out.println("1. Berdasarkan nama");
+                                            System.out.println("2. Berdasarkan level");
+                                            System.out.println("Masukkan pilihan: ");
+                                            pilihan = scanner.nextInt();
+
+                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            urutan = scanner.nextLine().trim();
+                                            
+
+                                            if (pilihan == 1) {
+                                                for (User wanderer : gm.sortWandererByName(urutan.equals("asc"))) {
+                                                    System.out.println(wanderer.toString());
+                                                }
+                                            }
+                                            else if (pilihan == 2) {
+                                                for (User wanderer : gm.sortWandererByLevel(urutan.equals("asc"))) {
+                                                    System.out.println(wanderer.toString());
+                                                }
+                                            }
+                                            else {
+                                                throw new Exception();
+                                            }
+
+                                        }
+                                        catch (Exception e) {
+                                            System.out.println("Input tidak valid.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 11 -> gm.advanceDay();
                                     default -> System.err.println("Input tidak valid.");
                                 }
                             }
                             else if (user instanceof Wanderer) {
-                                showWandererMenu(((Wanderer)user));
+                                Wanderer wanderer = (Wanderer) user;
+                                showWandererMenu((wanderer));
                                 try {
                                     userInput = scanner.nextInt();
                                 } catch (Exception e) {
@@ -239,9 +366,81 @@ public class Main {
                                             System.out.println(quest.toString());
                                         }
                                     }
-                                    // case 3 -> {}
-                                    // case 4 -> {}
-                                    // case 5 -> {}
+                                    case 3 -> {
+
+                                        System.out.println("=== Filter Quest ===");
+                                        String difficulty ="";
+
+                                        try {
+                                            System.out.println("Masukkan tingkat kesulitan quest (mudah, menengah, sulit): ");
+                                            difficulty = scanner.nextLine().trim();
+
+                                            if (difficulty.equals("mudah") || difficulty.equals("menengah") || difficulty.equals("sulit")) {
+                                                for (Quest quest : gm.filterQuestByDifficulty(Difficulty.valueOf(difficulty))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else {
+                                                throw new Exception();
+                                            }
+                                            
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid. Monster tidak ditambahkan.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 4 -> {
+
+                                        System.out.println("Urutkan daftar quest");
+
+                                        int pilihan = 0;
+                                        String urutan = "";
+
+                                        try {
+                                            System.out.println("1. Berdasarkan tingkat kesulitan");
+                                            System.out.println("2. Berdasarkan reward");
+                                            System.out.println("Masukkan pilihan: ");
+                                            pilihan = scanner.nextInt();
+
+                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            urutan = scanner.nextLine().trim();
+                                            
+
+                                            if (pilihan == 1) {
+                                                for (Quest quest : gm.sortQuestByDifficulty(urutan.equals("asc"))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else if (pilihan == 2) {
+                                                for (Quest quest : gm.sortQuestByReward(urutan.equals("asc"))) {
+                                                    System.out.println(quest.toString());
+                                                }
+                                            }
+                                            else {
+                                                throw new Exception();
+                                            }
+
+                                        }
+                                        catch (Exception e) {
+                                            System.out.println("Input tidak valid.");
+                                            userValidInput = false;
+                                        }
+                                    }
+                                    case 5 -> {
+                                        System.out.print("Masukkan ID Quest yang ingin diambil: ");
+                                        String id = scanner.nextLine().trim();
+
+                                        try {
+                                            for (Quest quest : gm.getQuests()) {
+                                                if (quest.getId().equals(id)) {
+                                                    BattleManager.simulateBattle(wanderer, quest);
+                                                }
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Input tidak valid.");
+                                            userValidInput = false;
+                                        }
+                                    }
                                     default -> System.err.println("Input tidak valid.");
                                 }
 
