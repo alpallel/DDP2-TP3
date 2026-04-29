@@ -31,4 +31,9 @@ public abstract class User {
         // TODO
         return null;
     }
+
+    public String getActorName() {
+        //TODO
+        return null;
+    }
 }
