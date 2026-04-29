@@ -58,7 +58,7 @@ public class Wanderer extends User implements Combatant {
         return this.maxHp;
     }
     
-    void setBattleContext(Monster target, double multiplier) {
+    public void setBattleContext(Monster target, double multiplier) {
         this.currentTarget = target;
         this.currentMultiplier = multiplier;
     }
