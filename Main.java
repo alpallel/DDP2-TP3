@@ -58,7 +58,10 @@ public class Main {
 
                                 //TODO switch case pilihan admin
                                 switch (userInput) {
-                                    case 0 -> userUILoopSwitch = false;
+                                    case 0 -> {
+                                        userUILoopSwitch = false;
+                                        System.out.println("Logout berhasil.\n");
+                                    }
                                     case 1 ->{
                                         if (gm.getQuests().size() == 0) {
                                             System.out.println("Belum ada quest. Tambahkan quest terlebih dahulu.");
@@ -424,7 +427,10 @@ public class Main {
                                             userValidInput = false;
                                         }
                                     }
-                                    case 11 -> gm.advanceDay();
+                                    case 11 -> {
+                                        gm.advanceDay();
+                                        System.out.println("Hari berganti menjadi hari ke-" + gm.getCurrentDay());
+                                    }
                                     default -> System.out.println("Input tidak valid.");
                                 }
                             }
@@ -442,7 +448,10 @@ public class Main {
 
                                 //TODO switch case pilihan wanderer
                                 switch (userInput) {
-                                    case 0 -> userUILoopSwitch = false;
+                                    case 0 -> {
+                                        userUILoopSwitch = false;
+                                        System.out.println("Logout berhasil.\n");
+                                    }
                                     case 1 -> System.out.println(user.toString());
                                     case 2 -> {
                                         for (Quest quest : gm.getQuests()) {
@@ -512,8 +521,13 @@ public class Main {
                                         }
                                     }
                                     case 5 -> {
-                                        System.out.print("Masukkan ID Quest yang ingin diambil: ");
+                                        System.out.print("Masukkan ID Quest yang ingin diambil (atau 'X'/'x' untuk kembali): ");
                                         String id = scanner.nextLine().trim();
+
+                                        if (id.equalsIgnoreCase("x")) {
+                                            userUILoopSwitch = false;
+                                            return;
+                                        }
 
                                         if (gm.findQuestById(id) != null) {
                                             Quest quest = gm.findQuestById(id);
@@ -538,7 +552,11 @@ public class Main {
                             }
                         }
                     }
-                    case 2 -> loginLoopSwitch = false;
+                    case 2 -> {
+                        loginLoopSwitch = false;
+                        System.out.println("Terima kasih telah menggunakan BurhanQuest!");
+                        System.out.println("Dibuat oleh: Alfarrel Ersya Balawa - 2506656406");
+                    }
                     default -> System.out.println("Input tidak valid.");
                 }
             }

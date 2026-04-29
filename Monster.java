@@ -82,7 +82,8 @@ public class Monster implements Combatant {
 
     @Override
     public String getCombatInfo() {
-        return String.format("%s | HP: %.2f/%.2f | ATK: %.2f | DEF: %.2f", this.name, this.currentHp, this.maxHp, this.attackPower, this.defense);
+        return String.format("%s | HP: %s/%s | ATK: %s | DEF: %s", 
+            this.name, fmt(this.currentHp), fmt(this.maxHp), fmt(this.attackPower), fmt(this.defense));
     }
 
     @Override
@@ -94,4 +95,13 @@ public class Monster implements Combatant {
     public double getCurrentHp() { return this.currentHp; }
 
     public double getMaxHp() { return this.maxHp; }
+
+    public static String fmt(double d) {
+        if (d == (long) d) {
+            return String.format("%d", (long) d);
+        }
+        else {
+            return String.format("%s", d);
+        }
+    }
 }

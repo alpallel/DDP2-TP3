@@ -126,21 +126,24 @@ public class Wanderer extends User implements Combatant {
 
     @Override
     public String getCombatInfo() {
-        return String.format("%s | HP: %.2f/%.2f | ATK: %.2f | DEF: %.2f", this.getName(), this.currentHp, this.maxHp, this.attack, this.defense);
+        return String.format("%s | HP: %s/%s | ATK: %s | DEF: %s", 
+            this.getName(), fmt(this.currentHp), fmt(this.maxHp), fmt(this.attack), fmt(this.defense));
     }
 
     @Override
     public String toString() {
         return String.format("""
-                            ID Pengembara: %s
-                            Nama Pengembara: %s
-                            Username: %s
-                            Level Pengembara: %d
-                            Exp Pengembara: %d poin exp
-                            Koin Didapatkan: %d koin
-                            HP: %.0f/%.0f
-                            Attack: %.2f | Defense: %.2f
-                            """, this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, this.currentHp, this.maxHp, this.attack, this.defense);
+                ID Pengembara: %s
+                Nama Pengembara: %s
+                Username: %s
+                Level Pengembara: %d
+                Exp Pengembara: %d poin exp
+                Koin Didapatkan: %d koin
+                HP: %s/%s
+                Attack: %s | Defense: %s
+                """, 
+                this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, 
+                fmt(this.currentHp), fmt(this.maxHp), fmt(this.attack), fmt(this.defense));
     }
 
     public static double max(double a, double b) {
@@ -168,4 +171,13 @@ public class Wanderer extends User implements Combatant {
     public String getActorName() {
         return "Pengembara (" + getJobName().toUpperCase() + "): " + super.getName();
     }
+
+    public static String fmt(double d) {
+        if (d == (long) d) {
+            return String.format("%d", (long) d);
+        }
+        else {
+            return String.format("%s", d);
+        }
+}
 }

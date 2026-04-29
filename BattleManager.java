@@ -1,6 +1,8 @@
 public class BattleManager {
-
+    
+    
     public static void simulateBattle(Wanderer wanderer, Quest quest) {
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
         quest.getMonster().resetBattleState();
         double initialWandererHP = wanderer.getCurrentHp();
 
@@ -25,37 +27,44 @@ public class BattleManager {
 
         wanderer.setBattleContext(quest.getMonster(), multiplier_offset);
 
-        // TODO: loop battle turn by turn
-        int turn = 0;
+        int turn = 1; // Start at Turn 1
         double totalDamageDealt = 0;
         double totalDamageTaken = 0;
+            
         while (wanderer.getCurrentHp() > 0 && quest.getMonster().getCurrentHp() > 0) {
             System.out.println("--- Turn "+turn+" ---");
             
             double damageDealt = wanderer.modifyDamageDealt(wanderer.getAttackPower());
             double damageTaken = wanderer.modifyDamageTaken(quest.getMonster().getAttackPower());
             
-            if (turn % 2 == 0){ // giliran wanderer nyerang
+            if (turn % 2 != 0) { // Giliran Wanderer (Turn 1, 3, 5)
                 wanderer.onTurnStart();
                 System.out.println(String.format("%s menyerang %s!", wanderer.getName(), quest.getMonster().getName()));
                 quest.getMonster().takeDamage(damageDealt);
-                System.out.println(String.format("Damage ke %s: %.2f (atk x %.2f)", quest.getMonster().getName(), damageDealt, 1+wanderer.getCurrentMultiplier()));
+                System.out.println(String.format("Damage ke %s: %s (atk x%s)", quest.getMonster().getName(), fmt(damageDealt), fmt(1+wanderer.getCurrentMultiplier())));
                 wanderer.onTurnEnd(turn);
-                System.out.println(String.format("%s HP: %.2f/%.2f", quest.getMonster().getName(), quest.getMonster().getCurrentHp(), quest.getMonster().getMaxHp()));
+                System.out.println(String.format("%s HP: %s/%s", quest.getMonster().getName(), fmt(quest.getMonster().getCurrentHp()), fmt(quest.getMonster().getMaxHp())));
             }
-            else{ // giliran monster nyerang
+            else { // Giliran Monster (Turn genap)
                 quest.getMonster().onTurnStart();
                 wanderer.onMonsterTurnStart();
                 System.out.println(String.format("%s menyerang %s!", quest.getMonster().getName(), wanderer.getName()));
                 wanderer.takeDamage(damageTaken);
-                System.out.println(String.format("Damage ke %s: %.2f (atk x %.2f)", wanderer.getName(), damageTaken, 1-wanderer.getCurrentMultiplier()));
-                System.out.println(String.format("%s HP: %.2f/%.2f", wanderer.getName(), wanderer.getCurrentHp(), wanderer.getMaxHp()));
+                System.out.println(String.format("Damage ke %s: %s (def x%s)", wanderer.getName(), fmt(damageTaken), fmt(1-wanderer.getCurrentMultiplier())));
+                System.out.println(String.format("%s HP: %s/%s", wanderer.getName(), fmt(wanderer.getCurrentHp()), fmt(wanderer.getMaxHp())));
             }
+
+            if (wanderer.getCurrentHp() > 0 && quest.getMonster().getCurrentHp() > 0) {
+                System.out.println("\nTekan Enter untuk melanjutkan...");
+                scanner.nextLine();
+                System.out.println();
+            }
+            
             turn += 1;
             totalDamageDealt += damageDealt;
             totalDamageTaken += damageTaken;
         }
-        // TODO: handle hasil battle
+
         System.out.println("=== Battle Selesai ===");
         String hasil = "";
         if (wanderer.getCurrentHp() > 0) {
@@ -70,7 +79,8 @@ public class BattleManager {
 
             hasil = "Menang";
 
-        } else {
+        }
+        else {
             System.out.println(String.format("%s kalah!", wanderer.getName()));
             System.out.println("HP dipulihkan ke kondisi sebelum battle");
             wanderer.setCurrentHp(initialWandererHP);
@@ -86,5 +96,16 @@ public class BattleManager {
         System.out.println(String.format("Total damage yang diberikan %s: %.2f", wanderer.getName(), totalDamageDealt));
         System.out.println(String.format("Total damage yang diterima %s: %.2f", wanderer.getName(), totalDamageTaken));
         System.out.println("Hasil akhir: "+hasil);
+
+        scanner.close();
     }
+
+    public static String fmt(double d) {
+    if (d == (long) d) {
+        return String.format("%d", (long) d);
+    }
+    else {
+        return String.format("%s", d);
+    }
+}
 }
