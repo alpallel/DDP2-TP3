@@ -14,4 +14,10 @@ public class Admin extends User {
         // TODO
         return null;
     }
+
+    //TODO
+    @Override
+    public String getActorName() {
+        return "Admin: " + super.getUsername();
+    }
 }

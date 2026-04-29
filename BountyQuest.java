@@ -22,7 +22,6 @@ public class BountyQuest extends Quest implements Rewardable {
 
     @Override
     public String toString() {
-        // TODO
-        return null;
+        return super.toString() + String.format("\nBonus Exp: %d\nBonus Koin: %d", this.bonusExp, this.bonusCoin);
     }
 }

@@ -11,32 +11,25 @@ public class Mage extends Wanderer {
 
     @Override
     public void onTurnStart() {
-        if (this.overcharged == false) {
-            this.overcharged = true;
-        }
-        else {
-            this.overcharged = false;
-        }
+        this.usedBurstThisTurn = false;
     }
 
     @Override
     public double modifyDamageDealt(double baseDamage) {
-
         if (this.overcharged) {
             baseDamage *= 2;
             this.usedBurstThisTurn = true;
-            this.overcharged = false;
-            return baseDamage;
+            this.overcharged = false; 
         }
-        return max(1, baseDamage-super.getCurrentTarget().getDefense()) * (1+super.getCurrentMultiplier());
+        return max(1, baseDamage - super.getCurrentTarget().getDefense()) * (1 + super.getCurrentMultiplier());
     }
 
     @Override
     public void onTurnEnd(int result) {
-        if (this.overcharged == false) {
+        if (!this.usedBurstThisTurn) {
+            this.overcharged = true;
             System.out.println("[MAGE] Mana terkumpul! Overcharge untuk serangan berikutnya.");
-        }
-        else {
+        } else {
             System.out.println("[MAGE] Arcane burst aktif!");
         }
     }

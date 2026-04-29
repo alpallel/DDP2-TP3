@@ -33,7 +33,6 @@ public class DailyQuest extends Quest implements Repeatable {
 
     @Override
     public String toString() {
-        // TODO
-        return null;
+        return super.toString() + String.format("\nTimes Completed: %d", this.timesCompleted);
     }
 }

@@ -41,7 +41,7 @@ public class GameManager {
         return false;
     }
 
-    public int nextWandererId() { return users.size() + 2; }
+    public int nextWandererId() { return users.size(); }
 
     public void addMonster(Monster monster) {
         this.monsters.add(monster);
@@ -86,7 +86,7 @@ public class GameManager {
 
     public ArrayList<User> filterWandererByLevel(int min, int max) {
         ArrayList<User> filteredWanderers = new ArrayList<>();
-        ArrayList <User> wanderers = (ArrayList<User>) (users.subList(1, users.size()-1));
+        ArrayList <User> wanderers = getWanderers();
         for (User wanderer : wanderers) {
             if (((Wanderer) wanderer).getLevel() >= min && ((Wanderer) wanderer).getLevel() <= max) {
                 filteredWanderers.add(wanderer);
@@ -154,9 +154,7 @@ public class GameManager {
 
     public ArrayList<User> sortWandererByName(boolean asc) {
         ArrayList<User> sortedWanderers = new ArrayList<>();
-        sortedWanderers.addAll(users);
-        sortedWanderers.remove(0);
-
+        sortedWanderers.addAll(getWanderers());
 
         if (asc) {
             for (int i = 0; i < sortedWanderers.size(); i++) {
@@ -184,8 +182,7 @@ public class GameManager {
 
     public ArrayList<User> sortWandererByLevel(boolean asc) {
         ArrayList<User> sortedWanderers = new ArrayList<>();
-        sortedWanderers.addAll(users);
-        sortedWanderers.remove(0);
+        sortedWanderers.addAll(getWanderers());
 
         if (asc) {
             for (int i = 0; i < sortedWanderers.size(); i++) {
@@ -228,10 +225,15 @@ public class GameManager {
     public int getCurrentDay() { return this.currentDay; }
 
     public ArrayList<User> getWanderers() {
-        List <User> wanderers = this.users.subList(1, this.users.size()-1);
-        return (ArrayList<User>) wanderers;
+        ArrayList<User> wandererList = new ArrayList<>();
+        for (User user : users) {
+            if (user instanceof Wanderer) {
+                wandererList.add(user);
+            }
+        }
+        return wandererList;
     }
 
-    public ArrayList<Monster> getMonsters() { return this.monsters; }
+    public ArrayList<Monster> getMonsters() { return this.monsters; } //FIXME
     public ArrayList<Quest> getQuests() { return this.quests; }
 }

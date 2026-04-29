@@ -15,7 +15,7 @@ public class Wanderer extends User implements Combatant {
                     String password, double maxHp, double attack, double defense) {
         super(name, username, password);
 
-        this.id = idNumber+""; // Konversi int ke String dengan menambahkan int dengan string kosong
+        this.id = "P" + idNumber;
         this.level = 1;
         this.exp = 0;
         this.coins = 0;
@@ -132,15 +132,15 @@ public class Wanderer extends User implements Combatant {
     @Override
     public String toString() {
         return String.format("""
-                ID Pengembara: %s\n
-                Nama Pengembara: %s\n
-                Username: %s\n
-                Level Pengembara: %d\n
-                Exp Pengembara: %d poin exp\n
-                Koin Didapatkan: %d koin\n
-                HP: %d/%d\n
-                Attack: %.2f | Defense: %.2f
-                """, this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, this.currentHp, this.maxHp, this.attack, this.defense);
+                            ID Pengembara: %s
+                            Nama Pengembara: %s
+                            Username: %s
+                            Level Pengembara: %d
+                            Exp Pengembara: %d poin exp
+                            Koin Didapatkan: %d koin
+                            HP: %.0f/%.0f
+                            Attack: %.2f | Defense: %.2f
+                            """, this.id, super.getName(), super.getUsername(), this.level, this.exp, this.coins, this.currentHp, this.maxHp, this.attack, this.defense);
     }
 
     public static double max(double a, double b) {
@@ -164,4 +164,8 @@ public class Wanderer extends User implements Combatant {
         }
     }
 
+    @Override
+    public String getActorName() {
+        return "Pengembara (" + getJobName().toUpperCase() + "): " + super.getName();
+    }
 }

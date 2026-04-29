@@ -8,7 +8,8 @@ public class Fighter extends Wanderer {
 
     @Override
     public double modifyDamageDealt(double baseDamage) {
-        return max(1, (baseDamage-super.getCurrentTarget().getDefense()) * (1+super.getCurrentMultiplier()) + (this.furyStacks * 0.1));
+        double extraDamage = this.furyStacks * 0.1 * super.getAttackPower();
+        return max(1, (baseDamage + extraDamage - super.getCurrentTarget().getDefense()) * (1 + super.getCurrentMultiplier()));
     }
 
     @Override

@@ -1,7 +1,7 @@
-public class ReportGeneretor {
+public class ReportGenerator {
     GameManager gameManager;
 
-    ReportGeneretor(GameManager gameManager) {
+    ReportGenerator(GameManager gameManager) {
         this.gameManager = gameManager;
     }
 
@@ -13,11 +13,10 @@ public class ReportGeneretor {
         // TODO
     }
 
-    public importFromCsv(String path, AdminIOCsvMode mode) {
+        public void importFromCsv(String path, AdminIOCsvMode mode) {
         // TODO
     }
-
-    public importFromTxt(String path, AdminIOCsvMode mode) {
+    public void importFromTxt(String path, AdminIOCsvMode mode) {
         // TODO
     }
 }

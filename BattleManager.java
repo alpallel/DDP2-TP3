@@ -59,11 +59,13 @@ public class BattleManager {
         System.out.println("=== Battle Selesai ===");
         String hasil = "";
         if (wanderer.getCurrentHp() > 0) {
+            int totalExp = quest.getExpReward() + quest.getBonusExp();
+            int totalCoin = quest.getCoinReward() + quest.getBonusCoin();
+
             System.out.println(String.format("%s menang!", wanderer.getName()));
-            System.out.println(String.format("%s mendapat %d exp dan %d koin!", wanderer.getName(), quest.getExpReward(), quest.getCoinReward()));
-            wanderer.addExp(quest.getExpReward());
-            wanderer.addCoins(quest.getCoinReward());
-            quest.complete();
+            System.out.println(String.format("%s mendapat %d exp dan %d koin!", wanderer.getName(), totalExp, totalCoin));
+            wanderer.addExp(totalExp);
+            wanderer.addCoins(totalCoin);
             wanderer.resetBattleState();
 
             hasil = "Menang";
