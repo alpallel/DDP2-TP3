@@ -12,11 +12,9 @@ public class Admin extends User {
 
     @Override
     public String toString() {
-        // TODO
         return null;
     }
 
-    //TODO
     @Override
     public String getActorName() {
         return "Admin: " + super.getUsername();

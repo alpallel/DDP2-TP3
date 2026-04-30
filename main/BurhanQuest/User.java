@@ -29,7 +29,6 @@ public abstract class User {
 
     @Override
     public String toString() {
-        // TODO
         return null;
     }
 
