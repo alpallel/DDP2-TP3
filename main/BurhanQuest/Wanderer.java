@@ -12,6 +12,8 @@ public class Wanderer extends User implements Combatant {
     private double currentMultiplier;
     private String customDamageNote;
 
+    private java.util.List<String> questHistory = new java.util.ArrayList<>();
+
     public Wanderer(int idNumber, String name, String username,
                     String password, double maxHp, double attack, double defense) {
         super(name, username, password);
@@ -180,5 +182,17 @@ public class Wanderer extends User implements Combatant {
         else {
             return String.format("%s", d);
         }
+    }
+
+    public int getExp() { return this.exp; }
+    public int getCoins() { return this.coins; }
+    public String getId() { return this.id; }
+
+    public void addQuestHistory(String record) {
+    this.questHistory.add(record);
+}
+
+public java.util.List<String> getQuestHistory() {
+    return this.questHistory;
 }
 }

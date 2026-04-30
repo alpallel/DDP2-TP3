@@ -73,4 +73,10 @@ public abstract class Quest implements Completable {
     }
 
     public void reset(){}
+
+    public String getDescription() {
+        return this.description;
+    }
+
+    
 }

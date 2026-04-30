@@ -234,6 +234,15 @@ public class GameManager {
         return wandererList;
     }
 
-    public ArrayList<Monster> getMonsters() { return this.monsters; } //FIXME
+    public ArrayList<Monster> getMonsters() { return this.monsters; }
     public ArrayList<Quest> getQuests() { return this.quests; }
+
+    public Monster findMonsterByName(String name) {
+        for (Monster monster : monsters) {
+            if (monster.getName().equals(name)){
+                return monster;
+            }
+        }
+        return null;
+    }
 }
