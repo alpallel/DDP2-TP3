@@ -64,7 +64,7 @@ public class ReportGenerator implements DataExportable, DataImportable {
         writer.close();
     }
 
-    @Override
+@Override
     public void importFromCsv(String path, AdminIOCsvMode mode) throws DataFileException {
         DataFileReader reader = new DataFileReader(path);
         List<String> headers = reader.readNext();
@@ -125,32 +125,39 @@ public class ReportGenerator implements DataExportable, DataImportable {
                 
                 double atk = Double.parseDouble(row2.get(4));
                 double def = Double.parseDouble(row2.get(5));
-                String job = row2.size() > 6 ? row2.get(6).toLowerCase() : "novice";
+                
+                String job = "novice";
                 if (row2.size() > 6)
                     job = row2.get(6).toLowerCase();
 
+                try {
+                    if (gameManager.isUsernameTaken(username)) {
+                        throw new DuplicateWandererException(username); // Username dikirim ke exception
+                    }
 
-                if (gameManager.isUsernameTaken(username)) {
-                    throw new DuplicateWandererException(username); // Username dikirim ke exception
+                    int id = gameManager.nextWandererId() + 1; // Menyesuaikan ID agar tidak nabrak
+                    Wanderer wanderer;
+
+                    // Di Java, komparasi String wajib menggunakan .equals()
+                    if (job.equals("mage"))
+                        wanderer = new Mage(id, name, username, password, maxHp, atk, def);
+                    else if (job.equals("tank"))
+                        wanderer = new Tank(id, name, username, password, maxHp, atk, def);
+                    else if (job.equals("fighter"))
+                        wanderer = new Fighter(id, name, username, password, maxHp, atk, def);
+                    else if (job.equals("assassin"))
+                        wanderer = new Assassin(id, name, username, password, maxHp, atk, def);
+                    else if (job.equals("support"))
+                        wanderer = new Support(id, name, username, password, maxHp, atk, def);
+                    else
+                        wanderer = new Wanderer(id, name, username, password, maxHp, atk, def);
+
+                    gameManager.addWanderer(wanderer);
+
+                } catch (DuplicateWandererException e) {
+                    // Membungkus DuplicateWandererException menjadi DataFileException
+                    throw new DataFileException("duplikasi wanderer terdeteksi:\n" + e.getMessage(), e);
                 }
-
-                int id = gameManager.nextWandererId() + 1; // Menyesuaikan ID agar tidak nabrak
-                Wanderer wanderer;
-
-                if (job == "mage")
-                    wanderer = new Mage(id, name, username, password, maxHp, atk, def);
-                else if (job == "tank")
-                    wanderer = new Tank(id, name, username, password, maxHp, atk, def);
-                else if (job == "fighter")
-                    wanderer = new Fighter(id, name, username, password, maxHp, atk, def);
-                else if (job == "assassin")
-                    wanderer = new Assassin(id, name, username, password, maxHp, atk, def);
-                else if (job == "support")
-                    wanderer = new Support(id, name, username, password, maxHp, atk, def);
-                else
-                    wanderer = new Wanderer(id, name, username, password, maxHp, atk, def);
-
-                gameManager.addWanderer(wanderer);
             }
         }
         System.out.println("\nData berhasil disimpan!");
