@@ -46,4 +46,11 @@ public class QuestTest {
         assertEquals(QuestStatus.TERSEDIA, quest.getStatus());
         assertTrue(quest.isAvailable());
     }
+
+    @Test
+    public void testQuestDescription() {
+        Monster m = new Monster(1, "M", 10, 10, 10, 10, 10);
+        RegularQuest q = new RegularQuest(1, "Q", "Desc", Difficulty.MUDAH, m);
+        assertEquals("Desc", q.getDescription());
+    }
 }
