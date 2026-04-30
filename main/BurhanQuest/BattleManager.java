@@ -2,7 +2,7 @@ package main.BurhanQuest;
 public class BattleManager {
     
     
-    public static void simulateBattle(Wanderer wanderer, Quest quest) {
+    public static void simulateBattle(Wanderer wanderer, Quest quest, GameManager gm) {
         java.util.Scanner scanner = new java.util.Scanner(System.in);
         quest.getMonster().resetBattleState();
         double initialWandererHP = wanderer.getCurrentHp();
@@ -80,6 +80,7 @@ public class BattleManager {
 
             hasil = "Menang";
 
+            wanderer.addQuestHistory(String.format("[SELESAI] %s - %s (Hari ke-%d)", quest.getId(), quest.getName(), gm.getCurrentDay()));
         }
         else {
             System.out.println(String.format("%s kalah!", wanderer.getName()));
@@ -90,6 +91,8 @@ public class BattleManager {
             quest.resetToAvailable();
 
             hasil = "Kalah";
+
+            wanderer.addQuestHistory(String.format("[KALAH]   %s - %s (Hari ke-%d)", quest.getId(), quest.getName(), gm.getCurrentDay()));
         }
 
         System.out.println("=== Battle Summary ===");
