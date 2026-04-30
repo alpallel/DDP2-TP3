@@ -89,8 +89,16 @@ public class Monster implements Combatant {
 
     @Override
     public String toString() {
-        // TODO
-        return null;
+        return String.format("""
+                ID Monster: %s
+                Nama Monster: %s
+                HP Maksimal: %s
+                Attack Power: %s
+                Defense: %s
+                Reward Exp: %d
+                Reward Koin: %d
+                """,
+                this.monsterId, this.name, fmt(this.maxHp), fmt(this.attackPower), fmt(this.defense), this.expReward, this.coinReward);
     }
 
     public double getCurrentHp() { return this.currentHp; }

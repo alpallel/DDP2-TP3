@@ -189,10 +189,10 @@ public class Wanderer extends User implements Combatant {
     public String getId() { return this.id; }
 
     public void addQuestHistory(String record) {
-    this.questHistory.add(record);
-}
+        this.questHistory.add(record);
+    }
 
-public java.util.List<String> getQuestHistory() {
-    return this.questHistory;
-}
+    public java.util.List<String> getQuestHistory() {
+        return this.questHistory;
+    }
 }
