@@ -607,6 +607,18 @@ public class Main {
                                         }
 
                                     }
+                                    case 6 -> {
+                                        WandererExporter exporter = new WandererExporter(gm);
+                                        String timestamp = java.time.Instant.now().toString();
+                                        String txtPath = String.format("wanderer_%s_%s_%s.txt", wanderer.getUsername(), wanderer.getId(), timestamp);
+                                                                        
+                                        try {
+                                            exporter.exportToTxt(txtPath, AdminIOCsvMode.WANDERER, wanderer);
+                                            System.out.println("\nData diri disimpan di " + txtPath + "\n");
+                                        } catch (Exception e) {
+                                            System.out.println("\nTerjadi error saat mengekspor: " + e.getMessage() + "\n");
+                                        }
+                                    }
                                     default -> System.out.println("Input tidak valid.");
                                 }
 
