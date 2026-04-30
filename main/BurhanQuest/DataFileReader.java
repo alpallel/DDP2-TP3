@@ -37,7 +37,6 @@ public class DataFileReader {
             }
             return row;
         }
-        scanner.close();
         return null;
     }
 
