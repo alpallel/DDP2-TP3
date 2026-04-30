@@ -532,12 +532,12 @@ public class Main {
                                             Quest quest = gm.findQuestById(id);
                                             try {
                                                 wanderer.takeQuest(quest);
-                                                BattleManager.simulateBattle(wanderer, quest);
+                                                BattleManager.simulateBattle(wanderer, quest, gm);
                                             } catch (InsufficientLevelException e) {
                                                 System.out.println(e.getMessage());
                                             }
                                         } else {
-                                            System.out.println("Quest tidak ditemukan!"); // ADD THIS!
+                                            System.out.println("Quest tidak ditemukan!");
                                         }
 
                                     }
