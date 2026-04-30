@@ -100,8 +100,6 @@ public class BattleManager {
         System.out.println(String.format("Total damage yang diberikan %s: %.2f", wanderer.getName(), totalDamageDealt));
         System.out.println(String.format("Total damage yang diterima %s: %.2f", wanderer.getName(), totalDamageTaken));
         System.out.println("Hasil akhir: "+hasil);
-
-        scanner.close();
     }
 
     public static String fmt(double d) {

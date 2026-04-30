@@ -95,8 +95,6 @@ public class Main {
 
 
                                             try {
-                                                scanner.nextLine();
-                                                
                                                 System.out.print("Masukkan nama quest: ");
                                                 namaQuest = scanner.nextLine().trim();
 
@@ -106,7 +104,7 @@ public class Main {
                                                 System.out.print("Masukkan tingkat kesulitan (mudah/menengah/sulit): ");
                                                 tingkatKesulitan = scanner.nextLine().trim();
 
-                                                System.out.println("Pilih monster: ");
+                                                System.out.print("Pilih monster: ");
                                                 int count = 1;
                                                 for (Monster monstereach : gm.getMonsters()) {
                                                     System.out.println(count + ". " + monstereach.getName());
@@ -135,35 +133,33 @@ public class Main {
 
                                             Quest quest= null;
                                             if (tipeQuest == 1) {
-                                                quest = new DailyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster));
-                                                
+                                                quest = new DailyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan.toUpperCase()), gm.findMonsterById(monster));
                                             }
                                             else if (tipeQuest == 2) {
-                                                quest = new RegularQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster));
+                                                quest = new RegularQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan.toUpperCase()), gm.findMonsterById(monster));
                                             }
                                             else if (tipeQuest == 3) {
                                                 int bonusExp = 0;
                                                 int bonusCoin = 0;
-
+                                            
                                                 try {
                                                     System.out.print("Masukkan bonus exp: ");
                                                     bonusExp = scanner.nextInt();
                                                     scanner.nextLine();
-
+                                                
                                                     System.out.print("Masukkan bonus coin: ");
                                                     bonusCoin = scanner.nextInt();
                                                     scanner.nextLine();
-
+                                                
                                                 }
                                                 catch (Exception e) {
                                                     System.out.println("Input tidak valid. Quest tidak ditambahkan.");
                                                     userValidInput = false;
                                                     scanner.nextLine();
                                                 }
-
-                                                quest = new BountyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan), gm.findMonsterById(monster), bonusExp, bonusCoin);
+                                            
+                                                quest = new BountyQuest(gm.nextQuestId(), namaQuest, deskripsiQuest, Difficulty.valueOf(tingkatKesulitan.toUpperCase()), gm.findMonsterById(monster), bonusExp, bonusCoin);
                                             }
-
                                             gm.addQuest(quest);
                                             System.out.println("Quest berhasil ditambahkan!");
                                         }
@@ -258,27 +254,26 @@ public class Main {
                                         int coin = 0;
 
                                         try {
-                                            scanner.nextLine();
-                                            System.out.println("Masukkan nama monster: ");
+                                            System.out.print("Masukkan nama monster: ");
                                             name = scanner.nextLine().trim();
 
-                                            System.out.println("Masukkan HP maksimal monster: ");
+                                            System.out.print("Masukkan HP maksimal monster: ");
                                             hp = scanner.nextDouble();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan attack power monster: ");
+                                            System.out.print("Masukkan attack power monster: ");
                                             attack = scanner.nextDouble();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan defense monster: ");
+                                            System.out.print("Masukkan defense monster: ");
                                             defense = scanner.nextDouble();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan exp reward monster: ");
+                                            System.out.print("Masukkan exp reward monster: ");
                                             exp = scanner.nextInt();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan koin reward monster: ");
+                                            System.out.print("Masukkan koin reward monster: ");
                                             coin = scanner.nextInt();
                                             scanner.nextLine();
 
@@ -327,11 +322,11 @@ public class Main {
                                         int max = 0;
 
                                         try {
-                                            System.out.println("Masukkan rentang level (inklusif), yang ingin difilter, masukkan 'X' atau 'x' untuk kembali ke menu utama: ");
-                                            System.out.println("Batas bawah: ");
+                                            System.out.print("Masukkan rentang level (inklusif), yang ingin difilter, masukkan 'X' atau 'x' untuk kembali ke menu utama: ");
+                                            System.out.print("Batas bawah: ");
                                             min = scanner.nextInt();
                                             scanner.nextLine();
-                                            System.out.println("Batas atas: ");
+                                            System.out.print("Batas atas: ");
                                             max = scanner.nextInt();
                                             scanner.nextLine();
 
@@ -361,11 +356,11 @@ public class Main {
                                         try {
                                             System.out.println("1. Berdasarkan tingkat kesulitan");
                                             System.out.println("2. Berdasarkan reward");
-                                            System.out.println("Masukkan pilihan: ");
+                                            System.out.print("Masukkan pilihan: ");
                                             pilihan = scanner.nextInt();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            System.out.print("Masukkan order urutan (asc/desc): ");
                                             urutan = scanner.nextLine().trim();
                                             
 
@@ -399,11 +394,11 @@ public class Main {
                                         try {
                                             System.out.println("1. Berdasarkan nama");
                                             System.out.println("2. Berdasarkan level");
-                                            System.out.println("Masukkan pilihan: ");
+                                            System.out.print("Masukkan pilihan: ");
                                             pilihan = scanner.nextInt();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            System.out.print("Masukkan order urutan (asc/desc): ");
                                             urutan = scanner.nextLine().trim();
                                             
 
@@ -529,7 +524,7 @@ public class Main {
                                         String difficulty ="";
 
                                         try {
-                                            System.out.println("Masukkan tingkat kesulitan quest (mudah, menengah, sulit): ");
+                                            System.out.print("Masukkan tingkat kesulitan quest (mudah, menengah, sulit): ");
                                             difficulty = scanner.nextLine().trim();
 
                                             if (difficulty.equals("mudah") || difficulty.equals("menengah") || difficulty.equals("sulit")) {
@@ -556,11 +551,11 @@ public class Main {
                                         try {
                                             System.out.println("1. Berdasarkan tingkat kesulitan");
                                             System.out.println("2. Berdasarkan reward");
-                                            System.out.println("Masukkan pilihan: ");
+                                            System.out.print("Masukkan pilihan: ");
                                             pilihan = scanner.nextInt();
                                             scanner.nextLine();
 
-                                            System.out.println("Masukkan order urutan (asc/desc): ");
+                                            System.out.print("Masukkan order urutan (asc/desc): ");
                                             urutan = scanner.nextLine().trim();
                                             
 
@@ -593,7 +588,7 @@ public class Main {
                                             userUILoopSwitch = false;
                                             return;
                                         }
-
+                                    
                                         if (gm.findQuestById(id) != null) {
                                             Quest quest = gm.findQuestById(id);
                                             try {
@@ -605,13 +600,12 @@ public class Main {
                                         } else {
                                             System.out.println("Quest tidak ditemukan!");
                                         }
-
                                     }
                                     case 6 -> {
                                         WandererExporter exporter = new WandererExporter(gm);
                                         String timestamp = java.time.Instant.now().toString();
                                         String txtPath = String.format("wanderer_%s_%s_%s.txt", wanderer.getUsername(), wanderer.getId(), timestamp);
-                                                                        
+
                                         try {
                                             exporter.exportToTxt(txtPath, AdminIOCsvMode.WANDERER, wanderer);
                                             System.out.println("\nData diri disimpan di " + txtPath + "\n");
@@ -625,7 +619,7 @@ public class Main {
                             }
                             else {
                                 userUILoopSwitch = false;
-                                System.out.println("User tidak ditemukan.");
+                                System.out.println("User tidak ditemukan atau password salah.");
                             }
                         }
                     }
@@ -648,7 +642,7 @@ public class Main {
     }
 
     static void showAdminMenu(Admin admin) {
-        System.out.print(String.format("=== Menu Admin (Hari ke-%d) ===\n" + //
+        System.out.print(String.format("\n=== Menu Admin (Hari ke-%d) ===\n" + //
                         "1. Lihat daftar quest\n" + //
                         "2. Lihat daftar pengembara\n" + //
                         "3. Tambah quest\n" + //
@@ -660,17 +654,19 @@ public class Main {
                         "9. Tampilkan daftar quest terurut\n" + //
                         "10. Tampilkan daftar pengembara terurut\n" + //
                         "11. Lanjut ke hari berikutnya\n" + //
+                        "12. Ekspor atau impor data\n" + //
                         "0. Keluar\n" + //
                         "Masukkan pilihan: ",gm.getCurrentDay()));
     }
 
     static void showWandererMenu(Wanderer wanderer) {
-        System.out.print(String.format("=== Menu Pengembara: %s (Hari ke-%d) ===\n" + //
+        System.out.print(String.format("\n=== Menu Pengembara: %s (Hari ke-%d) ===\n" + //
                         "1. Lihat data diri\n" + //
                         "2. Lihat daftar quest\n" + //
                         "3. Filter daftar quest\n" + //
                         "4. Tampilkan daftar quest terurut\n" + //
                         "5. Ambil quest\n" + //
+                        "6. Ekspor data diri\n" + //
                         "0. Keluar\n" + //
                         "Masukkan pilihan: ", wanderer.getName(), gm.getCurrentDay()));
     }
