@@ -1,6 +1,6 @@
 package main.BurhanQuest;
 public class InvalidFileTypeException extends DataFileException {
-    InvalidFileTypeException(String message) {
-        super(message);
+    public InvalidFileTypeException(String message) {
+        super("kesalahan nama tipe file");
     }
 }
