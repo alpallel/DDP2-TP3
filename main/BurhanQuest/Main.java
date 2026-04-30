@@ -433,76 +433,67 @@ public class Main {
                                     }
                                     case 12 -> {
                                         boolean ioLoop = true;
-                                        while(ioLoop) {
+                                        while (ioLoop) {
                                             System.out.println("\n=== Ekspor atau Impor Data ===");
                                             System.out.println("1. Ekspor (Output: csv dan txt)");
                                             System.out.println("2. Impor (Input: csv)");
                                             System.out.println("X. Kembali ke menu utama");
                                             System.out.print("Masukkan pilihan: ");
                                             String ioChoice = scanner.nextLine().trim();
-
-                                            try {
-                                                if (ioChoice.equalsIgnoreCase("x")) {
-                                                    throw new Exception();
-                                                }
-                                            } catch (Exception e) {
+                                        
+                                            if (ioChoice.equalsIgnoreCase("x")) {
                                                 ioLoop = false;
-                                            }
-                                            
-                                            ReportGenerator reporter = new ReportGenerator(gm);
-                                            try {
-                                                if (ioChoice.equals("1")) {
-                                                    System.out.println("\nPilih data yang ingin diekspor:");
-                                                    System.out.println("1. Quest");
-                                                    System.out.println("2. Wanderer");
-                                                    System.out.println("X. Kembali");
-                                                    System.out.print("Masukkan pilihan: ");
-                                                    String exportChoice = scanner.nextLine().trim();
-
-                                                    try {
-                                                        if (exportChoice.equalsIgnoreCase("x")) {
-                                                            throw new Exception();
-                                                        }
-                                                    } catch (Exception e) {}
+                                                System.out.println();
+                                            } else {
+                                                ReportGenerator reporter = new ReportGenerator(gm);
+                                                try {
+                                                    if (ioChoice.equals("1")) {
+                                                        System.out.println("\nPilih data yang ingin diekspor:");
+                                                        System.out.println("1. Quest");
+                                                        System.out.println("2. Wanderer");
+                                                        System.out.println("X. Kembali");
+                                                        System.out.print("Masukkan pilihan: ");
+                                                        String exportChoice = scanner.nextLine().trim();
                                                     
+                                                        if (!exportChoice.equalsIgnoreCase("x")) {
+                                                            String timestamp = java.time.Instant.now().toString();
+                                                            if (exportChoice.equals("1")) {
+                                                                String csvPath = "report_quests_" + timestamp + ".csv";
+                                                                String txtPath = "report_quests_" + timestamp + ".txt";
+                                                                reporter.exportToCsv(csvPath, AdminIOCsvMode.QUEST);
+                                                                reporter.exportToTxt(txtPath, AdminIOCsvMode.QUEST);
+                                                                System.out.println("\nFile disimpan ke " + csvPath);
+                                                                System.out.println("File disimpan ke " + txtPath + "\n");
+                                                            } else if (exportChoice.equals("2")) {
+                                                                String csvPath = "report_wanderers_" + timestamp + ".csv";
+                                                                String txtPath = "report_wanderers_" + timestamp + ".txt";
+                                                                reporter.exportToCsv(csvPath, AdminIOCsvMode.WANDERER);
+                                                                reporter.exportToTxt(txtPath, AdminIOCsvMode.WANDERER);
+                                                                System.out.println("\nFile disimpan ke " + csvPath);
+                                                                System.out.println("File disimpan ke " + txtPath + "\n");
+                                                            }
+                                                        }
+                                                    } else if (ioChoice.equals("2")) {
+                                                        System.out.println("\nKetik file yang ingin diimpor! Pastikan berada di satu root folder yang sama!");
+                                                        System.out.print("Nama file (kosongkan untuk membatalkan): ");
+                                                        String importFile = scanner.nextLine().trim();
 
-                                                    String timestamp = java.time.Instant.now().toString();
-                                                    if (exportChoice.equals("1")) {
-                                                        String csvPath = "report_quests_" + timestamp + ".csv";
-                                                        String txtPath = "report_quests_" + timestamp + ".txt";
-                                                        reporter.exportToCsv(csvPath, AdminIOCsvMode.QUEST);
-                                                        reporter.exportToTxt(txtPath, AdminIOCsvMode.QUEST);
-                                                        System.out.println("\nFile disimpan ke " + csvPath);
-                                                        System.out.println("File disimpan ke " + txtPath + "\n");
+                                                        if (!importFile.isEmpty()) {
+                                                            AdminIOCsvMode mode = importFile.contains("quest") ? AdminIOCsvMode.QUEST : AdminIOCsvMode.WANDERER;
+                                                            reporter.importFromCsv(importFile, mode);
+                                                        }
                                                     }
-                                                    else if (exportChoice.equals("2")) {
-                                                        String csvPath = "report_wanderers_" + timestamp + ".csv";
-                                                        String txtPath = "report_wanderers_" + timestamp + ".txt";
-                                                        reporter.exportToCsv(csvPath, AdminIOCsvMode.WANDERER);
-                                                        reporter.exportToTxt(txtPath, AdminIOCsvMode.WANDERER);
-                                                        System.out.println("\nFile disimpan ke " + csvPath);
-                                                        System.out.println("File disimpan ke " + txtPath + "\n");
+                                                } catch (InvalidFileTypeException e) {
+                                                    System.out.println("\nTerjadi error: InvalidFileTypeException, " + e.getMessage() + "\n");
+                                                } catch (InvalidFormatException e) {
+                                                    System.out.println("\nTerjadi error: InvalidFormatException, " + e.getMessage() + "\n");
+                                                } catch (DataFileException e) {
+                                                    if (e.getCause() instanceof DuplicateWandererException) {
+                                                        System.out.println("\nTerjadi error: DuplicateWandererException, " + e.getMessage() + "\n");
+                                                    } else {
+                                                        System.out.println("\nTerjadi error: DataFileException, " + e.getMessage() + "\n");
                                                     }
                                                 }
-                                                else if (ioChoice.equals("2")) {
-                                                    System.out.println("\nKetik file yang ingin diimpor! Pastikan berada di satu root folder yang sama!");
-                                                    System.out.print("Nama file (kosongkan untuk membatalkan): ");
-                                                    String importFile = scanner.nextLine().trim();
-                                                    if (importFile.isEmpty()) continue;
-
-                                                    AdminIOCsvMode mode = importFile.contains("quest") ? AdminIOCsvMode.QUEST : AdminIOCsvMode.WANDERER;
-                                                    reporter.importFromCsv(importFile, mode);
-                                                }
-                                            } catch (InvalidFileTypeException e) {
-                                                System.out.println("\nTerjadi error: InvalidFileTypeException, " + e.getMessage() + "\n");
-                                            } catch (InvalidFormatException e) {
-                                                System.out.println("\nTerjadi error: InvalidFormatException, " + e.getMessage() + "\n");
-                                            } catch (DataFileException e) {
-                                                System.out.println("\nTerjadi error: DataFileException, " + e.getMessage() + "\n");
-                                            } catch (Exception e) {
-                                                System.out.println("\nInput tidak valid.");
-                                                userValidInput = false;
-                                                scanner.nextLine();
                                             }
                                         }
                                     }
