@@ -16,10 +16,10 @@ public class BountyQuest extends Quest implements Rewardable {
     }
 
     @Override
-    public int getBonusExp() { return 0; }
-
+    public int getBonusExp() { return this.bonusExp; }
+    
     @Override
-    public int getBonusCoin() { return 0; }
+    public int getBonusCoin() { return this.bonusCoin; }
 
     @Override
     public String toString() {
